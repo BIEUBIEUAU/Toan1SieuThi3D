@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#79d7ff"><title>Bé học Toán - Siêu thị kim cương</title>
+<style>
+:root{--ink:#26334b;--blue:#4c9df2;--pink:#ff83ad;--yellow:#ffd34f;--green:#51c98c}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:linear-gradient(#80dcff,#e6f8ff 52%,#9de5a5);min-height:100vh}
+button{font:inherit;cursor:pointer;border:0;color:var(--ink);font-weight:850}
+.app{max-width:560px;margin:auto;min-height:100vh;padding:14px 14px 30px;overflow:hidden}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.logo{font-size:20px;font-weight:1000;text-shadow:0 2px #fff}
+.gems{background:#fff9;border:2px solid #fff;border-radius:22px;padding:7px 13px;font-weight:1000;box-shadow:0 4px 0 #8ab8d5}
+.hero{margin:16px 0 12px;text-align:center}
+.mascot{font-size:76px;filter:drop-shadow(0 8px 2px #5597a8);animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-7px) rotate(2deg)}}
+h1{font-size:26px;margin:2px 0 4px;text-shadow:0 2px #fff}
+.sub{font-weight:700;color:#48627a}
+.panel{background:#ffffffed;border:3px solid white;border-radius:25px;padding:17px;box-shadow:0 8px 0 #6baac0,0 13px 22px #397c9233;margin:13px 0}
+.progressline{height:13px;background:#dcecf3;border-radius:20px;overflow:hidden;margin:10px 0}
+.progressline>div{height:100%;background:linear-gradient(90deg,#4ed69b,#b1e95e);width:0%;transition:width .3s}
+.meta{display:flex;justify-content:space-between;font-weight:900;font-size:14px}
+.question{font-size:22px;font-weight:1000;text-align:center;line-height:1.35;margin:18px 0}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.answer{background:linear-gradient(#fff,#eaf5ff);border:2px solid #b7d8f5;border-radius:17px;padding:15px 8px;box-shadow:0 5px 0 #a8c9e5;font-size:18px;min-height:58px}
+.answer:active,.mainbtn:active,.shopitem:active{transform:translateY(3px);box-shadow:0 2px 0 #9ab8d0}
+.answer.correct{background:#c9f8d8;border-color:#4ac47f}.answer.wrong{background:#ffe0e7;border-color:#f08aa4}
+.feedback{min-height:32px;text-align:center;font-weight:900;margin:12px 0 2px}
+.mainbtn{display:block;width:100%;padding:14px;border-radius:17px;background:linear-gradient(#ffe879,#ffbf38);box-shadow:0 6px 0 #d89522;font-size:17px;margin-top:13px}
+.mainbtn.blue{background:linear-gradient(#9ce0ff,#56aaff);box-shadow:0 6px 0 #3685ca}
+.hidden{display:none!important}
+.shophead{text-align:center}.shophead .big{font-size:66px}
+.shopgrid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:14px}
+.shopitem{background:linear-gradient(#fff,#fff0d9);border:2px solid #ffe2a1;border-radius:18px;padding:12px 8px;box-shadow:0 5px 0 #e7bc70;text-align:center}
+.shopitem .emoji{font-size:42px}.shopitem .name{font-weight:950}.shopitem .price{font-size:14px;color:#9b6b18;font-weight:900;margin:4px}
+.notice{background:#fff4c7;border-radius:13px;padding:10px;font-weight:750;font-size:14px;text-align:center}
+.footer{text-align:center;font-size:12px;color:#42647a;font-weight:700;margin-top:18px}
+@media(max-width:360px){.question{font-size:19px}.answer{font-size:16px;padding:12px 5px}}
+</style></head>
+<body><main class="app">
+<div class="top"><div class="logo">🌈 BÉ HỌC TOÁN</div><div class="gems">💎 <span id="gemCount">0</span>/20</div></div>
+<section id="quizScreen">
+<div class="hero"><div class="mascot">🧸</div><h1>Chinh phục 20 câu hỏi!</h1><div class="sub">Học vui – Tích kim cương – Đi siêu thị</div></div>
+<div class="panel">
+<div class="meta"><span id="qNumber">CÂU 1 / 20</span><span id="score">💎 0 kim cương</span></div>
+<div class="progressline"><div id="bar"></div></div>
+<div class="question" id="question"></div>
+<div class="answers" id="answers"></div>
+<div class="feedback" id="feedback" aria-live="polite">Chọn một đáp án nhé!</div>
+<button class="mainbtn hidden" id="nextBtn">Câu tiếp theo ➜</button>
+</div>
+<div class="notice">⭐ Trả lời đúng nhận 1 kim cương. Trả lời sai, bé có thể thử lại!</div>
+</section>
+<section id="unlockScreen" class="hidden">
+<div class="hero"><div class="mascot">🎉</div><h1>Hoan hô! Bé giỏi quá!</h1><div class="sub">Bé đã hoàn thành 20 câu hỏi.</div></div>
+<div class="panel shophead"><div class="big">💎💎💎</div><h1>Đã mở khóa siêu thị!</h1><p>Bé có 20 kim cương để mua những món đồ yêu thích.</p><button class="mainbtn" id="enterShop">VÀO SIÊU THỊ 🛒</button></div>
+</section>
+<section id="shopScreen" class="hidden">
+<div class="hero"><div class="mascot">🛒</div><h1>Siêu thị vui vẻ</h1><div class="sub">Chọn món bé thích nhé!</div></div>
+<div class="panel">
+<div class="meta"><span>Giỏ hàng của bé</span><span>💎 <b id="shopGems">20</b></span></div>
+<div id="cartText" class="notice" style="margin-top:12px">Giỏ hàng đang trống. Bé chọn món nhé!</div>
+<div class="shopgrid" id="shopGrid"></div>
+<button class="mainbtn" id="checkout">Thanh toán 🧾</button>
+<button class="mainbtn blue" id="backQuiz">Xem lại kết quả học tập</button>
+</div>
+</section>
+<div class="footer">Bé học Toán 1 • Mỗi câu đúng nhận 1 kim cương 💎</div>
+</main>
+<script>
+const questions=[
+["Số nào lớn hơn 35?",["25","30","45","15"],2,"45 lớn hơn 35."],
+["Số liền sau của 59 là số nào?",["58","60","50","69"],1,"Đếm thêm 1: 59, 60."],
+["Số 72 gồm mấy chục và mấy đơn vị?",["7 chục, 2 đơn vị","2 chục, 7 đơn vị","7 chục, 0 đơn vị","2 chục, 0 đơn vị"],0,"72 gồm 7 chục và 2 đơn vị."],
+["Số nào là số tròn chục?",["34","56","80","92"],2,"80 có chữ số hàng đơn vị là 0."],
+["Đơn vị thường dùng để đo chiều dài chiếc bút là gì?",["Lít","Xăng-ti-mét (cm)","Ki-lô-gam","Giờ"],1,"Chiếc bút có thể đo bằng xăng-ti-mét."],
+["Dụng cụ nào dùng để đo độ dài?",["Đồng hồ","Cái cân","Thước kẻ","Cốc"],2,"Thước kẻ dùng để đo độ dài."],
+["Vật nào thường dài nhất?",["Cục tẩy","Chiếc bút chì","Cái bàn học","Viên bi"],2,"Cái bàn học thường dài hơn các vật còn lại."],
+["1 gang tay dùng để làm gì?",["Đo độ dài ước lượng","Xem giờ","Đếm ngày","Cân đồ vật"],0,"Gang tay có thể dùng để ước lượng độ dài."],
+["23 + 5 = ?",["27","28","29","30"],1,"23 cộng 5 bằng 28."],
+["40 + 30 = ?",["60","70","80","90"],1,"4 chục cộng 3 chục bằng 7 chục."],
+["56 − 6 = ?",["40","50","52","60"],1,"56 bớt 6 còn 50."],
+["32 + 14 = ?",["44","45","46","47"],2,"32 cộng 14 bằng 46."],
+["78 − 25 = ?",["53","54","55","63"],0,"78 trừ 25 bằng 53."],
+["Kim ngắn của đồng hồ chỉ gì?",["Phút","Giây","Giờ","Ngày"],2,"Kim ngắn chỉ giờ."],
+["Một tuần có bao nhiêu ngày?",["5 ngày","6 ngày","7 ngày","8 ngày"],2,"Một tuần có 7 ngày."],
+["Nếu hôm nay là thứ Ba, ngày mai là thứ mấy?",["Thứ Hai","Thứ Tư","Thứ Năm","Thứ Sáu"],1,"Sau thứ Ba là thứ Tư."],
+["Hình nào có 3 cạnh?",["Hình tròn","Hình vuông","Hình tam giác","Hình chữ nhật"],2,"Hình tam giác có 3 cạnh."],
+["Khối nào có dạng như con xúc xắc?",["Khối trụ","Khối lập phương","Khối cầu","Khối nón"],1,"Con xúc xắc thường có dạng khối lập phương."],
+["Hình vuông có mấy cạnh?",["2 cạnh","3 cạnh","4 cạnh","5 cạnh"],2,"Hình vuông có 4 cạnh bằng nhau."],
+["Có 12 quả táo, mẹ mua thêm 6 quả. Có tất cả bao nhiêu quả?",["16 quả","17 quả","18 quả","19 quả"],2,"12 cộng 6 bằng 18 quả."]
+];
+let current=0, gems=0, answered=false, cart=[];
+const $=id=>document.getElementById(id);
+function updateGems(){ $('gemCount').textContent=gems; $('score').textContent='💎 '+gems+' kim cương'; $('bar').style.width=(gems/20*100)+'%';}
+function showQuestion(){
+ answered=false; const q=questions[current]; $('qNumber').textContent='CÂU '+(current+1)+' / 20'; $('question').textContent=q[0]; $('feedback').textContent='Chọn một đáp án nhé!'; $('nextBtn').classList.add('hidden'); $('answers').innerHTML='';
+ q[1].forEach((a,i)=>{let b=document.createElement('button');b.className='answer';b.textContent=String.fromCharCode(65+i)+'. '+a;b.onclick=()=>choose(i,b);$('answers').appendChild(b)});
+}
+function choose(i,btn){
+ if(answered)return; const q=questions[current];
+ if(i===q[2]){answered=true;gems++;updateGems();btn.classList.add('correct');$('feedback').textContent='🎉 Chính xác! '+q[3]+' 💎 +1 kim cương';[...$('answers').children].forEach(b=>b.disabled=true);$('nextBtn').textContent=current===19?'MỞ SIÊU THỊ 🎉':'Câu tiếp theo ➜';$('nextBtn').classList.remove('hidden')}
+ else{$('feedback').textContent='🌱 Chưa đúng rồi. Bé thử lại nhé!';btn.classList.add('wrong');setTimeout(()=>btn.classList.remove('wrong'),650)}
+}
+$('nextBtn').onclick=()=>{if(current<19){current++;showQuestion()}else{$('quizScreen').classList.add('hidden');$('unlockScreen').classList.remove('hidden')}};
+$('enterShop').onclick=()=>{$('unlockScreen').classList.add('hidden');$('shopScreen').classList.remove('hidden');renderShop()};
+const products=[['🍎','Táo đỏ',2],['🥛','Hộp sữa',3],['🍪','Bánh quy',4],['🍌','Chuối',2],['🧸','Gấu bông',8],['🚗','Ô tô đồ chơi',10]];
+function renderShop(){
+ $('shopGems').textContent=gems;$('shopGrid').innerHTML='';
+ products.forEach((p,i)=>{let b=document.createElement('button');b.className='shopitem';b.innerHTML='<div class="emoji">'+p[0]+'</div><div class="name">'+p[1]+'</div><div class="price">💎 '+p[2]+'</div><small>Thêm vào giỏ</small>';b.onclick=()=>{cart.push(i);renderCart()};$('shopGrid').appendChild(b)});
+ renderCart();
+}
+function renderCart(){let total=cart.reduce((s,i)=>s+products[i][2],0);$('cartText').textContent=cart.length?cart.map(i=>products[i][0]+' '+products[i][1]).join(' · ')+' | Tổng: '+total+' 💎':'Giỏ hàng đang trống. Bé chọn món nhé!';}
+$('checkout').onclick=()=>{let total=cart.reduce((s,i)=>s+products[i][2],0);if(!cart.length){alert('Bé hãy chọn món trước nhé!');return}if(total>gems){alert('Bé chưa đủ kim cương. Hãy bỏ bớt món nhé!');return}gems-=total;cart=[];updateGems();renderShop();alert('🎊 Thanh toán thành công! Bé mua sắm thật giỏi!')};
+$('backQuiz').onclick=()=>{alert('Bé đã hoàn thành '+gems+' kim cương còn lại. Cảm ơn bé đã học Toán!')};
+updateGems();showQuestion();
+</script></body></html>
